@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flashkernels"
+version = "0.1.0"
+description = "Paged GQA decode attention and Q/K preprocess fusion for Qwen3 (GPU compute backend)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+# Triton 内核（K1/K2/K3）需要 GPU；纯 Torch 参考（K0）只依赖 torch。
+gpu = ["triton>=3.0"]
+test = ["pytest>=7.0"]
+bench = ["pytest>=7.0", "triton>=3.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flashkernels*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
