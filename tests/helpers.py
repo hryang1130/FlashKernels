@@ -44,7 +44,7 @@ def build_decode_case(B=3, Hq=4, Hkv=2, D=128, P=8, N=5, max_len=17, seed=0,
     from flashkernels.api import Meta
 
     cache = make_cache(N, P, Hkv, D, fill=0.0, device=device)
-    M = (max_len + P - 1) // P + 1
+    M = (max_len + P - 1) // P  # ceil(max_len / P)，容纳 max_len 个 token 的页数
     block_tables = torch.zeros(B, M, dtype=torch.int32, device=device)
     if with_padding:
         seq_lens = torch.tensor(
